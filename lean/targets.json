@@ -24,6 +24,30 @@
           "value": "该断言给出使二项式系数余数异于原整数的素数个数下界，并规定达到嵌套素数阈值后对每个整数都成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold is weak and permits equality, k starts at three, n is positive, the prime enumeration starts at one, and the modulus is always positive on witnesses.",
+        "correspondence": {
+          "conclusion": "There exists an injective function from Fin k to the naturals, with every value positive and prime and its cubic binomial remainder unequal to n. This expresses the asserted lower bound.",
+          "correspondence": "The source count predicate and threshold, both preserved in the bilingual publication request and frozen README, match the five anchored obligations and the fixed Lean result.",
+          "definitions": "The one-based prime function is Nat.nth Nat.Prime (j - 1). The binomial remainder is Nat.choose (n * p) p % (p ^ 3), with the modulus positive on prime witnesses.",
+          "hypotheses": "Universal k and n are naturals constrained by 3 ≤ k, 1 ≤ n and the nested one-based prime threshold ≤ n. These retain the integer domain and inclusive threshold of the first comment.",
+          "reviewer": "site-review-rcG9SrwszyK-cLCuGDRsc-LuwiR-VmCsE4VeeT27-Xk",
+          "scope": "The first comment is the complete source event. The second comment about higher powers, the exact sequence counts, optimal thresholds and the adjacent A222760 cutoff question are distinct issues with separate source coordinates.",
+          "source_statement": "OEIS A222759 NAME, OFFSET and first COMMENTS paragraph, supported by the A096328 cross-reference, specify the positive-index sequence and the inequality a(n) ≥ k for the nested prime threshold."
+        },
+        "dependencies": "The challenge uses only Mathlib definitions and propositional structure. The pinned external theorem has the identical prime and remainder functions and the identical telescope; its candidate citation is a direct positive proof.",
+        "domains": "The integer domains become natural-number domains under the positive lower bounds. Prime witnesses are positive naturals and Fin k supplies exactly k indices.",
+        "evidence": {
+          "audit_sha256": "72adf0183206de7547d4e6b53f4925af34ae500c36cd692b4e1c01e6120ed611",
+          "owner_pull_request": 1,
+          "proposal_sha256": "78d985d39038762609102e9ddc1c1c2ce8d46a22283b20f05ec98def37c26e57"
+        },
+        "nonvacuity": "Each permitted k has a positive nested prime threshold, and choosing n at that threshold satisfies the premises. Fin k is nonempty because k ≥ 3.",
+        "preparer": "site-publication-66fd6a921d185374993ee65dfadc92e2e95a00fb",
+        "reviewer": "site-review-rcG9SrwszyK-cLCuGDRsc-LuwiR-VmCsE4VeeT27-Xk",
+        "source_sha256": "d946c75525a718b936d51aa79b839f595c92ca73e1536d64ef2a701916c01bf7",
+        "target_digest": "1ee890ac02ae41b9047fcfa3f6dce83040d682dc3aeb6397ab630296b2e373c5"
+      },
       "source": {
         "authors": [
           "T. D. Noe"
@@ -34,7 +58,7 @@
         "revision": "66fd6a921d185374993ee65dfadc92e2e95a00fb",
         "sha256": "d946c75525a718b936d51aa79b839f595c92ca73e1536d64ef2a701916c01bf7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ee890ac02ae41b9047fcfa3f6dce83040d682dc3aeb6397ab630296b2e373c5"
     }
   }

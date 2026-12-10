@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j = 1 the index is zero, as required for the first prime. Natural subtraction at j = 0 is a total extension outside the used indices.",
+      "clause": "prime-enumeration",
+      "conclusion": "The definition supplies the exact prime function used both inside the cube and as the outer function in the sufficient threshold.",
+      "definitions": "Nat.nth Nat.Prime uses zero-based indexing, so subtracting one gives the one-based prime enumeration, including the first prime 2.",
+      "dependencies": "The definition depends on Mathlib Nat.nth and Nat.Prime. The archived Trureturing P definition at line 19 is identical after renaming.",
+      "hypotheses": "The condition 3 ≤ k ensures the first index is positive. Its prime value is positive, and cubing it produces a positive outer index.",
+      "nonvacuity": "There are positive prime indices such as 1 and 3, and the infinitude of primes ensures every positive index names a prime.",
+      "quantifiers": "The ordinal j is a positive integer index wherever P is used. The target universally quantifies k and n and evaluates P at k and at the cube of P(k).",
+      "scope_and_credit": "The one-based prime convention is supported by the OEIS Mathematica code with Prime[Range[100]] and the A096328 cross-reference. The frozen target faithfully uses this convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 3 is allowed, smaller k is outside the stated range, and n at the threshold is included. The positive n restriction reflects OFFSET.",
+      "clause": "integer-domain",
+      "conclusion": "The resulting conditional existential conclusion is required for every pair satisfying all three premises.",
+      "definitions": "The source sequence a(n) has OFFSET 1,2. Its index n is a positive integer, and k in the cardinal lower bound is an integer count.",
+      "dependencies": "The natural-number order and the prime enumeration suffice for the domain. No assumed equality of modular expressions occurs among the hypotheses.",
+      "hypotheses": "For integers, k > 2 is exactly k ≥ 3. The condition n ≥ 1 is the sequence domain, and the nested prime bound is a third premise.",
+      "nonvacuity": "For each k ≥ 3 the indexed prime threshold is a finite positive natural number. Choosing n equal to that threshold satisfies all the premises.",
+      "quantifiers": "Both integer parameters k and n range universally. The target uses natural numbers because the source lower bounds imply both integers are positive.",
+      "scope_and_credit": "The full first COMMENTS assertion and NAME predicate are the source. The declaration at the fixed revision has the same two binders and three assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality includes the value n = P(P(k)^3), and the smallest permitted k is three. Both prime indices are positive.",
+      "clause": "inclusive-threshold",
+      "conclusion": "This sufficient threshold implies the existence of the required k distinct prime witnesses. Optimality is outside the stated first comment.",
+      "definitions": "The inner value is the k-th prime, which is cubed before being used as the index for the outer prime enumeration.",
+      "dependencies": "The Lean inequality calls the same one-based enumeration twice. The upstream hthreshold binder at line 26 has exactly this nested expression.",
+      "hypotheses": "The source comparison n >= prime(prime(k)^3) is written with the operands reversed as P(P(k)^3) ≤ n in the Lean target.",
+      "nonvacuity": "For any permitted k, choosing n to be the positive outer prime meets the threshold with equality, so the condition has actual instances.",
+      "quantifiers": "The implication applies to every n at or above the threshold for every integer k at least three, including arbitrarily large n.",
+      "scope_and_credit": "OEIS A222759 COMMENTS line 200 gives the exact bound, and its A096328 cross-reference at line 289 confirms the placement of the cube.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prose indices 1 through k correspond bijectively to Lean indices 0 through k minus one. Every witness, including the last, is included.",
+      "clause": "distinct-prime-witnesses",
+      "conclusion": "The source assertion a(n) ≥ k is expressed by the existence of k distinct primes satisfying the counted condition. Positivity follows from primality and is explicit in Lean.",
+      "definitions": "Fin k has exactly k elements indexed from zero. Function.Injective means the natural-number values at distinct indices are distinct.",
+      "dependencies": "The representation uses Fin, Function.Injective and Nat.Prime from Mathlib. Upstream result lines 27–28 has the same existential and pointwise structure.",
+      "hypotheses": "The witnesses may depend on both k and n. Their positivity, primality and distinctness are required properties in the conclusion.",
+      "nonvacuity": "For k ≥ 3 the index type has at least three elements, so the distinctness and pointwise conditions cannot be satisfied by an empty index type.",
+      "quantifiers": "After universally choosing admissible k and n, the conclusion existentially chooses a function of Fin k and requires its properties for every index.",
+      "scope_and_credit": "The first COMMENTS lower bound is the subject of this target. The registered theorem provides these distinct witnesses for the complete admissible domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For any witness, modulus p cubed is positive, so the natural remainder lies from zero up to but excluding that modulus. The threshold may be met exactly.",
+      "clause": "literal-cubic-remainder",
+      "conclusion": "The last conjunct is cubicRemainder n (p i) ≠ n, which is the literal inequality in NAME and in the frozen display formula.",
+      "definitions": "Nat.choose (n * p) p computes the binomial coefficient with upper argument np and lower argument p. Natural modulus by p cubed gives the least nonnegative remainder.",
+      "dependencies": "The target remainder definition unfolds to the upstream cubicRemainder at line 22. The result theorem supplies the final inequality in the same direction.",
+      "hypotheses": "The prime and positivity conditions imply a positive modulus. The same universal n and the same threshold apply to each of the witnesses.",
+      "nonvacuity": "Prime witnesses exclude zero modulus and the positive domain gives meaningful binomial arguments. The condition is tested for each of the k indices.",
+      "quantifiers": "For every index of the existential witness function, the natural-number remainder for that prime is required to differ from the original n.",
+      "scope_and_credit": "The source NAME defines precisely this exceptional-prime predicate. The archived Trureturing theorem proves the lower bound for these witnesses. Exact counts and the higher-power comment remain separate source questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "78d985d39038762609102e9ddc1c1c2ce8d46a22283b20f05ec98def37c26e57",
+  "repository": "lean4human/L4H-20261210-153603-5C96-oeis-a222759-prime-cube-remainder-lower-bound",
+  "reviewer_operation": "site-review-rcG9SrwszyK-cLCuGDRsc-LuwiR-VmCsE4VeeT27-Xk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the captured OEIS NAME at line 131, OFFSET at line 184, first COMMENTS paragraph at line 200, Mathematica expression at line 264 and the A096328 cross-reference at line 289, together with the fixed dossier lines 15–38. The exact source requirement is the full universal lower bound with an inclusive nested prime threshold and k distinct prime witnesses to the literal remainder inequality. The five clause anchors exhaust this requirement and preserve both definitions and every premise. The bilingual actual publication request, saved response, frozen README and Target agree. The second COMMENTS assertion about higher powers at line 202, the adjacent A222760 title at line 295 and the dossier follow-ups on exact counts and optimal threshold are independent coordinates. The fixed Trureturing result covers the whole first-comment proposition, and its prior-solution role is saved in the accepted response.",
+  "source_digest": "d946c75525a718b936d51aa79b839f595c92ca73e1536d64ef2a701916c01bf7",
+  "target_id": "proposition"
+}
